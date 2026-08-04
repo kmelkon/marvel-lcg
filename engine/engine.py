@@ -158,7 +158,11 @@ class Engine:
     @staticmethod
     def SaveCrash():
         if not Engine.has_crashed:
-            Engine.game.session.SaveScene(f'./crash.json', delete_old=False)
+            # `Engine.game` is assigned at the end of `Initialize`, so a crash during
+            # startup reaches here before it exists. Guard it, otherwise the crash
+            # handler raises AttributeError and hides the original exception.
+            if getattr(Engine, 'game', None) is not None:
+                Engine.game.session.SaveScene(f'./crash.json', delete_old=False)
             Engine.has_crashed = True
         if Engine.in_unit_test:
             exit(-1)

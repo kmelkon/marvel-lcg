@@ -27,7 +27,16 @@ class Random:
         if DISABLE_NUMPY_RANDOM.value:
             Random.rand.seed(seed)
         else:
-            import numpy.random
+            try:
+                import numpy.random
+            except ImportError as exc:
+                raise ImportError(
+                    "numpy is required for the default random number generator. "
+                    "Install it with `pip install numpy`, or set "
+                    '"disable_numpy_random": true in launch.json to use the built-in '
+                    "MT19937 fallback. Note the fallback produces different sequences, "
+                    "so existing replays and puzzles will not reproduce."
+                ) from exc
             numpy.random.seed(Random.seed)
 
     @staticmethod
