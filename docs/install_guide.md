@@ -24,7 +24,19 @@ npm install -g typescript
 
 ## 5. Compile ts to js
 
-Double click to run "\public\js\watch.bat"
+On Windows, double click to run "\public\js\watch.bat"
+
+On macOS and Linux, run the same command directly:
+
+```sh
+cd public/js
+tsc --watch
+```
+
+Use `tsc` instead of `tsc --watch` for a one-off build.
+
+Do not skip this step. The compiled `.js` files are not in the repo, so without it
+every request under `/js/` returns 404 and the game loads as a blank page.
 
 ## 6. Download assets
 
